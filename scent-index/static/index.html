@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#efede3">
+<title>气味索引 · 空间香薰</title>
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/atlas.css">
+<script src="/history.js" defer></script>
+<script src="/particles.js" defer></script>
+<script src="/entrance.js" defer></script>
+<script src="/atlas.js" defer></script>
+<script src="/app.js" defer></script>
+</head>
+<body>
+<div class="entrance-veil" id="entrance-veil" aria-hidden="true"><canvas id="entrance-particles"></canvas></div>
+<canvas id="site-particles" class="site-particles" aria-hidden="true"></canvas>
+<a class="skip" href="#discover" id="skip-view">跳转到当前栏目</a>
+<header class="frame">
+  <div class="top">
+    <a class="brand" href="#discover" data-route="discover"><span class="brand-mark" aria-hidden="true">✳</span> 气味索引 <em>Scent Index</em></a>
+    <nav aria-label="主导航" class="main-nav">
+      <a href="#discover" data-route="discover" aria-current="page">选香</a>
+      <a href="#library" data-route="library">气味库</a>
+      <a href="#evaluation" data-route="evaluation">推荐实验</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" class="quiet-button" id="open-history">历史记录</button>
+      <span class="provider" id="provider-status">检查模型服务</span>
+    </div>
+  </div>
+</header>
+<main class="frame" id="top">
+  <div data-view="discover" id="discover">
+  <section class="hero" aria-labelledby="title">
+    <div class="hero-copy">
+      <div class="steps" aria-label="体验步骤">
+        <span class="current" data-step="1">01&nbsp; 描述空间</span><span data-step="2">02&nbsp; 确认偏好</span><span data-step="3">03&nbsp; 查看香薰</span>
+      </div>
+      <h1 id="title" tabindex="-1">给空间，<br>换一种气味。</h1>
+      <p class="intro">说说你在哪里、想要怎样的氛围。<br>从气味到香薰形式，都可以按你的偏好调整。</p>
+      <form id="brief-form">
+        <label for="brief">想为哪个空间找香薰？</label>
+        <textarea id="brief" rows="3" maxlength="500" placeholder="晚上在书房读书，想要淡淡的木香，喜欢雪松，不要烟熏。"></textarea>
+        <div class="quick" aria-label="快速试用">
+          <button type="button" data-example="晚上在书房读书，想安静一点，喜欢雪松和淡淡的茶香，不要烟熏。">书房 · 木与茶</button>
+          <button type="button" data-example="浴室想要清新干净，喜欢柑橘，不要太浓，想用藤条扩香。">浴室 · 清新</button>
+          <button type="button" data-example="客厅要接待朋友，喜欢暖木和琥珀，不喜欢香草，想要温暖柔和。">会客 · 暖木</button>
+        </div>
+        <div class="hero-actions">
+          <button type="submit" class="primary" id="understand">开始选香 <span aria-hidden="true">↗</span></button>
+          <button type="button" class="text-button" id="skip-brief">直接选偏好</button>
+        </div>
+        <label class="cloud-choice" id="cloud-choice" hidden><input type="checkbox" id="use-agent"> 使用已连接的模型解析这段描述</label>
+        <p class="brief-status" id="brief-status" role="status"></p>
+      </form>
+    </div>
+    <figure class="hero-image">
+      <img src="/assets/incense.jpg" alt="深色案台上升起一缕细烟的香锥" width="720" height="720">
+      <canvas id="scent-particles" class="scent-particles" aria-hidden="true"></canvas>
+      <figcaption><div><em>Notes for a room</em><strong>木 · 茶 · 草本 · 树脂</strong></div><a href="#library" data-route="library">探索气味库 ↓</a></figcaption>
+    </figure>
+  </section>
+  <section class="journey" id="journey" hidden aria-labelledby="pref-title">
+    <div class="section-head">
+      <div><p class="eyebrow">02 / YOUR SPACE</p><h2 id="pref-title" tabindex="-1">确认这次选香</h2></div>
+      <span class="provider" id="intent-mode"></span>
+    </div>
+    <p id="notice" role="status"></p>
+    <form id="preference-form">
+      <div class="pref-grid">
+        <label>空间<select id="scene"></select></label>
+        <label>想要的氛围<select id="goal"></select></label>
+        <label>气味浓淡<select id="intensity"></select></label>
+        <label>现在的状态<select id="affect"></select></label>
+        <label>香薰形式<select id="form-choice"></select></label>
+        <label>避开的香调<select id="exclude-family"></select></label>
+        <label>偏好的气味<select id="include-note"></select></label>
+        <label>避开的气味<select id="exclude-note"></select></label>
+      </div>
+      <div id="detected-tags" class="quick" aria-label="已识别的偏好"></div>
+      <div class="pref-actions">
+        <button class="primary" type="submit" id="show-recs">生成推荐 <span aria-hidden="true">↗</span></button>
+        <a href="#discover" id="edit-description">重新描述</a>
+      </div>
+    </form>
+    <details class="trace"><summary>查看这次 Agent 处理过程</summary><ol id="trace-list"></ol></details>
+  </section>
+  <section class="results" id="results" hidden aria-labelledby="results-title">
+    <div class="section-head">
+      <div><p class="eyebrow">03 / SCENT CARDS</p><h2 id="results-title" tabindex="-1">这次适合的香薰</h2></div>
+      <button class="quiet-button" id="copy-card" type="button">复制推荐摘要</button>
+    </div>
+    <div class="result-modes" id="result-modes" role="group" aria-label="排序对照">
+      <button type="button" data-mode="scene" aria-pressed="false">只看场景</button>
+      <button type="button" data-mode="preference" aria-pressed="false">加入偏好</button>
+      <button type="button" data-mode="context" aria-pressed="true">再加情绪</button>
+    </div>
+    <p class="ranking-feedback" id="ranking-feedback" role="status"></p>
+    <div id="result-list" class="result-grid"></div>
+    <p id="share-status" role="status"></p>
+  </section>
+  </div>
+  <section class="library standalone" id="library" data-view="library" aria-labelledby="library-title" hidden>
+    <div class="section-head">
+      <div><p class="eyebrow">SCENT LIBRARY</p><h2 id="library-title" tabindex="-1">浏览气味库</h2></div><p id="catalog-count"></p>
+    </div>
+    <div class="library-sources" id="library-sources" role="group" aria-label="气味资料类型">
+      <button type="button" data-source="notes" aria-pressed="true">中文气味</button>
+      <button type="button" data-source="materials" aria-pressed="false">原始原料</button>
+    </div>
+    <div class="family-strip" id="family-strip" role="group" aria-label="气味分类"></div>
+    <label class="search-label" for="search">搜索气味 <span>支持中文词条或英文原料名</span></label>
+    <input class="search" id="search" type="search" placeholder="雪松、绿茶、bergamot…">
+    <p id="library-status" class="library-status" role="status"></p>
+    <div id="library-results" class="library-grid"></div>
+    <div class="library-pages" id="library-pages" aria-label="气味库分页" hidden>
+      <button type="button" class="quiet-button" id="previous-page">上一页</button>
+      <span id="page-number"></span>
+      <button type="button" class="quiet-button" id="next-page">下一页</button>
+    </div>
+  </section>
+  <section class="evaluation standalone" id="evaluation" data-view="evaluation" aria-labelledby="eval-title" hidden>
+    <div class="section-head"><div><p class="eyebrow">RANKING STUDY</p><h2 id="eval-title" tabindex="-1">推荐实验</h2></div></div>
+    <p id="benchmark-summary">读取三组排序的本地试评结果。</p>
+    <div class="benchmark-grid" id="benchmark-results"></div>
+    <p class="benchmark-observation" id="benchmark-observation"></p>
+    <div class="eval-guide" aria-label="实验注释">
+      <article><h3>三组只改变排序信息</h3><p>三组都执行相同的避开项及香薰形式筛选。第一组只看空间，第二组加入偏好，第三组才尝试加入当前情绪。</p></article>
+      <article><h3>NDCG@3 怎么看</h3><p>先给候选的意图匹配度标 0–3 分。排序越靠前，权重越大。NDCG@3 是当前前三名与理想前三名的排序得分之比，1 表示达到了该用例的理想排序。</p></article>
+      <article><h3>哪些结果可以比较</h3><p>没有可推荐项或所有合格候选的标注为 0 时，不计入 NDCG 平均；是否正确返回空列表另外记录。试评估计的是文字意图匹配，真人盲评和实物试闻还未进行。</p></article>
+    </div>
+    <section class="case-inspector" aria-labelledby="case-title">
+      <div class="section-head"><div><h3 id="case-title">查看单条用例</h3><p>对照候选顺序及事先标注的匹配等级。</p></div>
+        <label class="case-select">选择用例<select id="benchmark-case"></select></label>
+      </div>
+      <p id="case-description"></p>
+      <div id="case-results" class="benchmark-grid"></div>
+      <p class="case-legend">标注等级 0 到 3，分别表示无匹配、弱匹配、较匹配和高度匹配。</p>
+    </section>
+  </section>
+</main>
+<dialog class="history-dialog" id="history-dialog" aria-labelledby="history-title">
+  <div class="history-heading"><div><h2 id="history-title">选香历史</h2><p>保存在当前浏览器，最多 30 条。可以恢复偏好和排序。</p></div><button class="quiet-button" id="close-history" type="button">关闭</button></div>
+  <p id="history-status" role="status"></p>
+  <div id="history-list"></div>
+  <button class="quiet-button" id="clear-history" type="button" hidden>清空历史</button>
+  <div id="confirm-history-clear" hidden><p>清空当前浏览器保存的选香历史？</p>
+    <button class="quiet-button" id="confirm-clear" type="button">确认清空</button>
+    <button class="quiet-button" id="cancel-clear" type="button">取消</button>
+  </div>
+</dialog>
+<footer class="frame"><div class="foot"><span>气味索引 · 空间香薰推荐实验</span><a href="https://unsplash.com/photos/two-incense-cones-smoldering-on-dark-background-e9BC76KvwiA" rel="noreferrer">摄影 Anya Chernykh / Unsplash</a></div></footer>
+</body>
+</html>

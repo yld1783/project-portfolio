@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f1e5">
+<title>八条的午后 · 3D 电子宠物</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="bar shell">
+  <a class="brand" href="./" aria-label="八条的午后首页"><span class="seal" aria-hidden="true">八</span><span>八条的午后</span></a>
+  <div class="bar-right" aria-label="控制提示"><span class="key-hint">点击房间移动 · 点击猫咪抚摸</span><button class="icon-button" id="sound" type="button" aria-pressed="false">声音关</button></div>
+</header>
+<main class="shell layout">
+  <section class="play" aria-label="3D 猫咪客厅">
+    <div id="stage" class="stage">
+      <div class="stage-heading"><span class="sun" aria-hidden="true"></span><span>午后客厅</span></div>
+      <div id="caption" class="caption" role="status" aria-live="polite"><span id="caption-text">客厅准备中…</span></div>
+      <div id="target" class="target" hidden aria-hidden="true"></div>
+      <div id="error" class="error" hidden><strong>暂时打不开 3D 房间</strong><p>请在支持 WebGL 2 的 Chrome 或 Edge 中打开，或查看实机截图。</p><a href="./docs/实机房间.png">查看实机截图</a></div>
+      <div class="cameras" aria-label="镜头">
+        <button type="button" data-camera="room" aria-pressed="true">全景</button>
+        <button type="button" data-camera="follow" aria-pressed="false">跟拍</button>
+        <button type="button" data-camera="close" aria-pressed="false">特写</button>
+      </div>
+    </div>
+    <div class="places" aria-label="去房间里的位置">
+      <span>带八条去</span>
+      <button type="button" data-place="rug">地毯</button>
+      <button type="button" data-place="sofa">沙发</button>
+      <button type="button" data-place="perch">猫爬架</button>
+      <button type="button" data-place="window">窗台</button>
+    </div>
+  </section>
+  <aside class="controls" aria-label="照料与换装">
+    <section class="pet-card">
+      <div class="pet-heading"><div><h1>八条</h1><p id="mood">发呆中</p></div><span class="paw" aria-hidden="true">✦</span></div>
+      <div class="stats">
+        <label for="hunger">饱腹<span id="hunger-value">68%</span></label><progress value="68" max="100" id="hunger"></progress>
+        <label for="energy">精力<span id="energy-value">78%</span></label><progress value="78" max="100" id="energy"></progress>
+        <label for="bond">亲近<span id="bond-value">28%</span></label><progress value="28" max="100" id="bond"></progress>
+      </div>
+    </section>
+    <section class="panel">
+      <h2>和八条玩</h2>
+      <div class="actions">
+        <button type="button" data-action="pet"><span aria-hidden="true">♡</span>摸摸</button>
+        <button type="button" data-action="feed"><span aria-hidden="true">◒</span>喂食</button>
+        <button type="button" data-action="play"><span aria-hidden="true">✦</span>追球</button>
+        <button type="button" data-action="sleep"><span aria-hidden="true">☾</span>小睡</button>
+      </div>
+    </section>
+    <section class="panel closet">
+      <h2>衣柜</h2>
+      <div class="outfits" aria-label="选择配饰">
+        <button type="button" data-outfit="none" aria-pressed="true"><span class="swatch bare" aria-hidden="true"></span>原样</button>
+        <button type="button" data-outfit="bow" aria-pressed="false"><span class="swatch moss" aria-hidden="true"></span>领结</button>
+        <button type="button" data-outfit="scarf" aria-pressed="false"><span class="swatch rose" aria-hidden="true"></span>围巾</button>
+        <button type="button" data-outfit="hat" aria-pressed="false"><span class="swatch ochre" aria-hidden="true"></span>贝雷帽</button>
+      </div>
+    </section>
+    <p class="storage-note">换装和照料状态会保存在当前浏览器。</p>
+  </aside>
+</main>
+<script type="module" src="./src/game.js"></script>
+</body>
+</html>

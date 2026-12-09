@@ -1,0 +1,12 @@
+{
+  "cases": [
+    {"id":"R01","description":"书房，希望自然清透，只用无火香薰石，避开薄荷。","intent":{"scene":"书房","goal":"自然清透","forms":["无火香薰石"],"avoid_notes":["mint"]}},
+    {"id":"R02","description":"入户门附近，想要淡淡的木质，不喜欢树脂。","intent":{"scene":"玄关","intensity":"柔和","like_families":["木质"],"avoid_families":["树脂"]}},
+    {"id":"R03","description":"客厅会客，偏爱花香，喜欢桂花，想要明亮有活力。","intent":{"scene":"会客","goal":"明亮有活力","like_families":["花香"],"like_notes":["osmanthus"]}},
+    {"id":"R04","description":"晚上卧室不想用明火，只用香氛挂片，不喜欢柑橘。","intent":{"scene":"卧室","forms":["香氛挂片"],"avoid_families":["柑橘"]}},
+    {"id":"R05","description":"客厅，今天疲惫，只希望先看看候选。","intent":{"scene":"客厅","affect":"疲惫"}},
+    {"id":"R06","description":"浴室要清透，不喜欢薄荷和柠檬，只考虑空间喷雾。","intent":{"scene":"浴室","goal":"自然清透","avoid_notes":["mint","lemon"],"forms":["空间喷雾"]}},
+    {"id":"R07","description":"工作台，自己很愉快，还没有选定香调。不要甜腻。","intent":{"scene":"工作台","affect":"愉快","avoid_families":["美食调"]}},
+    {"id":"R08","description":"会客，偏爱温暖的树脂与茶香，不接受烟熏。","intent":{"scene":"会客","goal":"温暖柔和","like_families":["树脂","茶香"],"avoid_families":["烟熏"]}}
+  ]
+}

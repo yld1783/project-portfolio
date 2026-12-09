@@ -1,0 +1,27 @@
+{
+  "protocol": "气味索引 v1 自建离线试评。人工预先给相关候选 1–3 分，未列项为 0。样本与排序实现同时制作，仅用于开发诊断。",
+  "cases": [
+    {"id":"P01","description":"书房，安静，喜欢雪松与茶香，排除烟熏。","intent":{"scene":"书房","goal":"安静沉稳","like_notes":["cedar"],"like_families":["茶香"],"avoid_families":["烟熏"],"intensity":"柔和"},"relevance":{"roast":3,"forest":3,"paper":2,"tea":2,"quietresin":1}},
+    {"id":"P02","description":"浴室，清爽，偏爱柚子和海风，偏淡。","intent":{"scene":"浴室","goal":"洁净轻盈","like_notes":["yuzu","sea_salt"],"intensity":"柔和"},"relevance":{"coast":3,"citrus":2,"pear":2,"linen":1,"lemon":1}},
+    {"id":"P03","description":"会客，喜欢木质和安息香，避开香草。","intent":{"scene":"会客","goal":"温暖柔和","like_families":["木质"],"like_notes":["benzoin"],"avoid_notes":["vanilla"]},"relevance":{"resin":3,"orange":2,"spice":2,"blacktea":1,"jasmine":1}},
+    {"id":"P04","description":"卧室，闻到茉莉会不舒服，想要淡淡的薰衣草。","intent":{"scene":"卧室","goal":"安静沉稳","like_notes":["lavender"],"avoid_notes":["jasmine"],"intensity":"柔和"},"relevance":{"lav":3,"forest":2,"paper":2,"iris":1,"quietresin":1}},
+    {"id":"P05","description":"玄关，想要雨后草木，适中浓度。","intent":{"scene":"玄关","goal":"自然清透","like_notes":["rain"],"like_families":["青绿"],"intensity":"适中"},"relevance":{"rain":3,"fig":3,"earth":2,"coast":1,"forest":1}},
+    {"id":"P06","description":"工作台，清醒，偏好迷迭香和罗勒。","intent":{"scene":"工作台","goal":"专注清醒","like_notes":["rosemary","basil"]},"relevance":{"herbs":3,"lemon":2,"citrus":1,"moss":1}},
+    {"id":"P07","description":"卧室接受线香，喜欢乳香及木香。","intent":{"scene":"卧室","goal":"安静沉稳","like_notes":["frankincense"],"forms":["线香"],"allow_combustion":true},"relevance":{"quietresin":3,"smoke":1}},
+    {"id":"P08","description":"客厅只用藤条，不喜欢花香，偏木质和湿土。","intent":{"scene":"客厅","goal":"自然清透","forms":["藤条扩香"],"avoid_families":["花香"],"like_notes":["earth"],"like_families":["木质"]},"relevance":{"earth":3,"moss":3,"fig":2,"resin":1,"coast":1}},
+    {"id":"P09","description":"卧室，干净棉麻，不喜欢果香。","intent":{"scene":"卧室","goal":"洁净轻盈","like_notes":["linen"],"avoid_families":["果香"],"intensity":"柔和"},"relevance":{"linen":3,"paper":3,"iris":2,"lav":1}},
+    {"id":"P10","description":"浴室只用空间喷雾，选择海盐气味。","intent":{"scene":"浴室","forms":["空间喷雾"],"like_notes":["sea_salt"],"goal":"洁净轻盈"},"relevance":{"coast":3,"linen":2,"pear":2,"citrus":1}},
+    {"id":"P11","description":"书房想清醒但现在紧绷，喜欢柚子。","intent":{"scene":"书房","goal":"专注清醒","affect":"紧绷","like_notes":["yuzu"]},"relevance":{"citrus":3,"tea":2,"lemon":2,"herbs":1}},
+    {"id":"P12","description":"客厅，此刻低落，尚未选择目标氛围。","intent":{"scene":"客厅","affect":"低落"},"relevance":{"resin":3,"orange":3,"blacktea":2,"osmanthus":2,"peach":2,"amber":1}},
+    {"id":"P13","description":"工作台，疲惫，暂时没有具体偏好。","intent":{"scene":"工作台","affect":"疲惫"},"relevance":{"herbs":3,"linen":3,"citrus":2,"moss":1}},
+    {"id":"P14","description":"书房，紧绷，希望偏淡，还没确定目标气味。","intent":{"scene":"书房","affect":"紧绷","intensity":"柔和"},"relevance":{"forest":3,"paper":3,"quietresin":2,"tea":2,"roast":1}},
+    {"id":"P15","description":"玄关，希望离开潮湿调，只用香氛挂片。","intent":{"scene":"玄关","forms":["香氛挂片"],"avoid_families":["苔藓","水生"],"goal":"洁净轻盈"},"relevance":{"linen":3,"pear":2,"forest":1,"iris":1}},
+    {"id":"P16","description":"会客喜欢桂花和乌龙，不排斥甜。","intent":{"scene":"会客","like_notes":["osmanthus","oolong"],"goal":"温暖柔和"},"relevance":{"osmanthus":3,"peach":2,"roast":2,"blacktea":1}},
+    {"id":"P17","description":"会客偏深沉木质，愿接受明火及烟气。","intent":{"scene":"会客","goal":"深沉木香","intensity":"明亮","like_families":["烟熏"],"allow_combustion":true},"relevance":{"smoke":3,"moss":2,"resin":1}},
+    {"id":"P18","description":"明确不要有火，只接受线香。此条件组合不允许推荐。","intent":{"scene":"卧室","forms":["线香"],"allow_combustion":false},"relevance":{}},
+    {"id":"P19","description":"卧室清淡的青梨，最好无火挂片。","intent":{"scene":"卧室","like_notes":["pear"],"intensity":"柔和","forms":["香氛挂片"]},"relevance":{"pear":3,"linen":2,"paper":1,"iris":1}},
+    {"id":"P20","description":"会客想知道柑橘的明快气味，避开含柠檬的组合。","intent":{"scene":"会客","goal":"明亮有活力","like_families":["柑橘"],"avoid_notes":["lemon"]},"relevance":{"neroli":3,"orange":3,"blacktea":2,"citrus":2,"lemon":0}},
+    {"id":"P21","description":"今天天气好心情愉快，玄关换个气味，先看推荐。","intent":{"scene":"玄关","affect":"愉快"},"relevance":{"neroli":3,"citrus":3,"fig":2,"orange":2,"coast":1}},
+    {"id":"P22","description":"玄关累，但就是要干燥草本感，不选甜香或烟熏。","intent":{"scene":"玄关","affect":"疲惫","goal":"自然清透","like_families":["草本"],"avoid_families":["美食调","烟熏"]},"relevance":{"coast":3,"neroli":2,"herbs":2,"fig":2,"rain":1}}
+  ]
+}

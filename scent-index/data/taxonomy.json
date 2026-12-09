@@ -1,0 +1,13 @@
+{
+  "scenes": ["卧室", "书房", "客厅", "玄关", "浴室", "会客", "工作台"],
+  "goals": ["安静沉稳", "专注清醒", "温暖柔和", "明亮有活力", "洁净轻盈", "自然清透", "深沉木香"],
+  "intensities": ["柔和", "适中", "明亮"],
+  "forms": {
+    "藤条扩香": {"combustion": false, "description": "无明火，适合持续释放。"},
+    "无火香薰石": {"combustion": false, "description": "无明火，以局部氛围为主。"},
+    "香氛挂片": {"combustion": false, "description": "无明火，适合小范围使用。"},
+    "空间喷雾": {"combustion": false, "description": "间歇使用，浓淡可按产品说明调整。"},
+    "香薰蜡烛": {"combustion": true, "description": "有明火，适合明确选择燃烧形式时考虑。"},
+    "线香": {"combustion": true, "description": "燃烧时有烟气，适合明确接受烟气时考虑。"}
+  }
+}

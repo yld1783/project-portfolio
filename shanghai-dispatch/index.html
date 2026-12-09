@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>上海配送协同台</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#main">跳到内容</a>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="上海配送协同台首页"><span class="logo" aria-hidden="true">↗</span>上海配送协同台</a>
+    <nav aria-label="演示入口" id="nav">
+      <a href="./?role=dispatch" data-page="dispatch">调度台</a>
+      <a href="./?role=merchant" data-page="merchant">商户</a>
+      <a href="./?role=rider" data-page="rider">骑手</a>
+      <a href="./?role=customer" data-page="customer">客户</a>
+      <a href="./?role=lab" data-page="lab">策略实验</a>
+    </nav>
+    <span class="connection"><i></i><span id="connection">连接演示服务</span></span>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section id="live" hidden>
+      <div class="page-title">
+        <div>
+          <p class="eyebrow" id="context">上海 · 杨浦</p>
+          <h1 id="title">配送调度</h1>
+          <p class="subtitle" id="subtitle">从出餐到送达，查看同一笔订单的实时进度。</p>
+        </div>
+        <div class="order-ref"><span>演示订单</span><strong id="order-id">SH-0527</strong></div>
+      </div>
+
+      <div class="overview" aria-label="订单摘要">
+        <article class="metric panel accent"><span>预计送达</span><strong id="eta">—</strong><small id="eta-state">等待订单同步</small></article>
+        <article class="metric panel"><span>初始承诺上限</span><strong id="promise">—</strong><small id="risk">—</small></article>
+        <article class="metric panel"><span>演示时钟</span><strong id="time">—</strong><small>上海 · 本地演示时间</small></article>
+      </div>
+
+      <div class="workspace">
+        <section class="panel order-card" aria-labelledby="order-heading">
+          <div class="panel-head"><h2 id="order-heading">履约进度</h2><span class="state-pill" id="status">—</span></div>
+          <ol class="steps" id="steps"></ol>
+          <section class="actions" aria-labelledby="actions-title">
+            <h3 id="actions-title">操作</h3>
+            <div id="actions"></div>
+          </section>
+          <div class="feedback" id="feedback" role="status"></div>
+        </section>
+
+        <section class="panel map-card" aria-labelledby="map-title">
+          <div class="panel-head"><div><h2 id="map-title">杨浦街道</h2><p id="map-detail">上海 · 五角场周边</p></div>
+            <button id="map-reset" type="button" class="icon-button" aria-label="地图还原">↺</button>
+          </div>
+          <div class="map-frame">
+            <div id="shanghai-map" aria-label="上海市杨浦区街道地图">地图加载中…</div>
+            <div class="map-controls" aria-label="地图缩放">
+              <button id="zoom-in" aria-label="放大地图">+</button>
+              <button id="zoom-out" aria-label="缩小地图">−</button>
+            </div>
+            <a class="map-credit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">© OpenStreetMap contributors</a>
+          </div>
+          <p class="map-caption" id="map-caption">街道来自 OpenStreetMap，订单位置为演示点位。</p>
+        </section>
+
+        <section class="panel signals-card" aria-labelledby="signals-title">
+          <div class="panel-head"><div><h2 id="signals-title">送达时间依据</h2><p>各项变化均保留在订单时间线</p></div></div>
+          <dl class="signals" id="signals"></dl>
+          <div class="tip" id="decision"></div>
+          <details class="model-details">
+            <summary>查看模型验证</summary>
+            <p id="model-info"></p>
+          </details>
+        </section>
+      </div>
+
+      <section class="panel activity" aria-labelledby="activity-title">
+        <div class="panel-head"><h2 id="activity-title">三端消息</h2><span id="event-count" class="muted"></span></div>
+        <ol class="events" id="events" aria-live="polite"></ol>
+      </section>
+    </section>
+
+    <section id="lab" hidden>
+      <div class="page-title">
+        <div><p class="eyebrow">模拟路网 · 可重复实验</p><h1>配送策略实验</h1><p class="subtitle">固定订单和路况，比较距离优先与截止时间优先。</p></div>
+        <label class="scene-control">测试场景<select id="scene"></select></label>
+      </div>
+      <div class="lab-slider panel">
+        <button id="play" class="primary" type="button">播放</button>
+        <label for="minute" class="sr-only">仿真时间轴</label>
+        <input id="minute" type="range" min="0" max="126" value="0">
+        <output for="minute" id="lab-clock">09:00</output>
+      </div>
+      <div class="lab-layout">
+        <section class="panel lab-orders">
+          <div class="panel-head"><div><h2>订单与状态</h2><p id="lab-progress"></p></div></div>
+          <div id="lab-list"></div>
+        </section>
+        <section class="panel map-card">
+          <div class="panel-head"><div><h2>调度路径</h2><p id="lab-map-info"></p></div>
+            <label class="sr-only" for="strategy">地图策略</label><select id="strategy"></select>
+          </div>
+          <div id="lab-map" class="map-frame"></div>
+          <div id="lab-order-info" class="map-caption" aria-live="polite"></div>
+        </section>
+        <aside class="panel lab-inspector">
+          <div class="panel-head"><div><h2>策略与异常</h2><p>结果按完整仿真计算</p></div></div>
+          <div id="lab-comparison" class="comparison"></div>
+          <div class="actions">
+            <label for="closure-road">模拟封闭路段</label><select id="closure-road"></select>
+            <button id="close-road" class="primary" type="button">从当前时刻封路</button>
+            <button id="open-road" type="button">恢复路网</button>
+            <p id="road-notice" class="tip" aria-live="polite"></p>
+          </div>
+        </aside>
+      </div>
+      <section class="panel activity">
+        <div class="panel-head"><h2>仿真事件</h2><span class="muted">点击跳到事件时刻</span></div>
+        <div id="lab-events" class="lab-event-row"></div>
+      </section>
+    </section>
+  </main>
+</body>
+</html>

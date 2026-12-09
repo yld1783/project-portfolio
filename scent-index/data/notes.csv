@@ -1,0 +1,157 @@
+id,name,family,aliases,description
+cedar,雪松,木质,雪松木|香柏|cedar|cedarwood,干燥、清晰的木屑和铅笔木香。
+sandalwood,檀香,木质,檀木|白檀|sandalwood,柔滑圆润，带一点奶油感的木香。
+vetiver,岩兰草,木质,香根草|vetiver,偏干的草根、木质和泥土感。
+hinoki,桧木,木质,扁柏|hinoki|日本扁柏,温和的洁净木香，带树脂感。
+patchouli,广藿香,木质,藿香|patchouli,沉稳的泥土、干木和微甜气息。
+bergamot,佛手柑,柑橘,香柠檬|bergamot,明亮的柑橘皮香，带微苦和青绿气息。
+grapefruit,葡萄柚,柑橘,西柚|grapefruit,清苦透亮的柑橘果皮气味。
+lemon,柠檬,柑橘,黄柠檬|lemon,清亮偏酸的柑橘皮香。
+orange,甜橙,柑橘,橙皮|sweet orange,圆润的橙皮甜香。
+yuzu,柚子,柑橘,香橙柚|yuzu|日本柚子,清爽酸苦，兼有花香和果皮感。
+lavender,薰衣草,草本,熏衣草|lavender,微凉的草本花香，尾调偏干。
+rosemary,迷迭香,草本,rosemary,清锐的草本和松针气息。
+mint,薄荷,草本,peppermint|mint,直接的清凉绿叶气息。
+basil,罗勒,草本,九层塔|basil,青绿草本，隐约带辛香。
+sage,鼠尾草,草本,sage|clary sage,带微苦和干草感的草本气味。
+neroli,橙花,花香,苦橙花|neroli,清亮的白花，带柑橘皮和绿叶感。
+jasmine,茉莉,花香,jasmine,饱满的白花香，甜润且扩散感鲜明。
+rose,玫瑰,花香,蔷薇|rose,层次从清绿花瓣到甜润红花。
+iris,鸢尾,花香,鸢尾根|orris|iris,细致的粉质，带干木与根茎感。
+osmanthus,桂花,花香,木犀花|osmanthus,小朵甜花，常带杏果感。
+green_tea,绿茶,茶香,龙井|抹茶|green tea,清淡的茶叶气息，微涩带青草感。
+black_tea,红茶,茶香,black tea,干燥清甜的茶汤香，略带木质。
+oolong,乌龙茶,茶香,乌龙|oolong,可带焙火、谷物或浅花的复合茶香。
+white_tea,白茶,茶香,white tea,清透柔和的干叶与浅花气息。
+fig_leaf,无花果叶,青绿,无花果|fig leaf,新鲜枝叶带乳绿和轻微木质。
+galbanum,白松香,青绿,格蓬|galbanum,鲜明的青汁与微苦树脂气味。
+tomato_leaf,番茄叶,青绿,西红柿叶|tomato leaf,掐折枝叶时的湿润青绿气味。
+frankincense,乳香,树脂,frankincense|olibanum,浅木质树脂，略带柑橘和冷烟感。
+benzoin,安息香,树脂,benzoin,温润的香脂甜香，带香草气息。
+myrrh,没药,树脂,myrrh,干涩、微苦的深色树脂气息。
+vanilla,香草,美食调,香荚兰|vanilla,温甜圆润，带烘焙感。
+cardamom,豆蔻,辛香,小豆蔻|cardamom,清凉辛香，略带柑橘与木质。
+cinnamon,肉桂,辛香,桂皮|cinnamon,温暖而鲜明的辛甜木香。
+clove,丁香,辛香,丁香花蕾|clove,浓郁的温热辛香。
+sea_salt,海盐,水生,海风|海洋调|海盐调|sea salt,重构的海风与盐感联想。
+rain,雨后,水生,雨水|雨后空气|petrichor,重构的湿润空气与矿物土壤联想。
+moss,橡苔,苔藓,橡树苔|oakmoss,潮湿幽暗的苔藓与林地气息。
+earth,湿土,苔藓,泥土|湿泥土|earthy,潮湿地面和泥土的气味联想。
+birch,桦木烟,烟熏,桦木焦油|birch tar,明显的烟熏木质，略带皮革。
+incense,线香烟气,烟熏,烟熏|熏香|香烟感|incense smoke,干烟与树脂残香的组合联想。
+peach,桃,果香,蜜桃|peach,柔润的甜果香。
+pear,梨,果香,雪梨|pear,清甜多汁的果香。
+linen,洁净织物,洁净,棉麻|洗净的布|linen,重构的干净织物与柔和皂感联想。
+white_musk,白麝香,洁净,净麝香|white musk,干净柔软的暖麝香联想。
+oak,橡木,木质,oak|oak wood,干燥的板材木香，略带坚果壳和烘烤气息。
+cypress,柏木,木质,丝柏|cypress,偏干的针叶木香，绿意清晰，尾段略带树脂感。
+pine,松木,木质,松树木香|pine wood,新切木料的青绿气味混合温暖松脂。
+juniper_wood,杜松木,木质,juniper wood,冷冽的针叶木气息，轮廓偏干，带轻微辛香。
+amyris,阿米香树,木质,amyris,淡柔的香脂木气息，甜度低，比檀木更轻。
+guaiac,愈创木,木质,guaiac wood|guaiac,宽厚柔暖的木香带微微烟熏与树脂甜意。
+driftwood,漂流木,木质,海漂木|driftwood,用于表达晒干木片、风化质地和淡矿物感的组合香调。
+oud,沉香木,木质,oud|agarwood,浓厚的深色木脂气息，常伴香脂、干烟或微苦联想。
+lime,青柠,柑橘,来檬|lime,鲜锐清酸的柑橘外皮，兼有一点苦青。
+bitter_orange,苦橙,柑橘,酸橙皮|bitter orange,果皮的苦感比甜橙明显，带清亮的绿色柑橘气息。
+mandarin,蜜橘,柑橘,橘皮|宽皮橘|mandarin|tangerine,圆润偏甜，剥开橘子时有轻柔而明亮的果皮香。
+blood_orange,血橙,柑橘,blood orange,橙皮底色上有更浓的红果甜香联想。
+citron,香橼,柑橘,citron|cedrat,厚皮柑橘的清苦与柠檬样亮度并存，香气较干。
+kumquat,金橘,柑橘,金桔|kumquat,果皮甘甜中带尖锐清酸，有小型柑橘的青涩感。
+pomelo,文旦柚,柑橘,文旦|pomelo,厚果皮的轻苦与淡果肉香共存，整体较柔和。
+petitgrain,苦橙叶,柑橘,橙叶|petitgrain,来自橙树叶枝的绿感偏重，兼有清轻柑橘与木香。
+thyme,百里香,草本,thyme,干燥、略带辛感的草本香，尾端略苦。
+chamomile,洋甘菊,草本,母菊|chamomile,柔和的干草与淡花香，有时带苹果皮样甜意。
+eucalyptus,桉叶,草本,尤加利|eucalyptus,清锐而带凉意，有樟脑样气息和绿叶底色。
+lemon_balm,香蜂草,草本,柠檬香蜂草|lemon balm|melissa,像揉碎的柠檬香叶，柑橘和嫩草的比例较均衡。
+artemisia,苦艾草,草本,艾草|artemisia|mugwort,干燥草叶、清苦与一点树脂暖意相交。
+lemongrass,香茅,草本,柠檬草|lemongrass,突出柠檬样锐度，能闻到草茎和辛感。
+bay,月桂叶,草本,香叶|bay leaf|laurel,干叶、温热辛香与轻微凉意，气味轮廓清晰。
+marjoram,马郁兰,草本,甜马郁兰|marjoram,温和的香草气息，带干草、浅木和一点辛甜。
+magnolia,木兰,花香,玉兰|magnolia,花瓣感清亮，常见联想是奶白花香与淡柠檬。
+tuberose,晚香玉,花香,tuberose,厚实的白花香，兼有青绿枝叶与奶油感。
+lilac,紫丁香,花香,lilac,簇状小花的轻甜花香，带嫩绿和淡粉感。
+gardenia,栀子花,花香,栀子|gardenia,圆润的白花与湿润绿叶气息，略带奶油感。
+ylang,依兰,花香,依兰依兰|ylang ylang,浓郁暖甜的花香，常联想到熟果和香脂。
+violet,紫罗兰,花香,violet flower,轻柔的粉质花香，带淡淡甜意；与更青的紫罗兰叶区分。
+honeysuckle,忍冬花,花香,金银花|honeysuckle,清甜的小白花气息，带花蜜感和细嫩绿意。
+lily_valley,铃兰,花香,山谷百合|lily of the valley|muguet,绿叶感明显的清透白花联想，甜度轻。
+puer_sheng,生普茶,茶香,普洱生茶|raw puer|sheng pu-erh,偏干燥的青叶与涩感联想，部分风格会带清花和木味。
+puer_shu,熟普茶,茶香,普洱熟茶|ripe puer|shou pu-erh,颜色较深的茶香联想，常表现为湿润木质、陈叶和温和土气。
+jasmine_tea,茉莉茶,茶香,茉莉花茶|jasmine tea,把清淡茶叶与茉莉白花结合，花香透在茶底上。
+genmaicha,玄米茶,茶香,炒米茶|genmaicha,青茶的清淡绿意与烘过的米粒、谷物暖香并存。
+hojicha,焙茶,茶香,日式焙茶|hojicha,烘焙气息盖过鲜叶的青，常联想到烤坚果和干木。
+lapsang,松烟茶,茶香,正山小种烟茶|lapsang souchong,红茶叶的甜暖混合明显松木烟熏，偏干而有层次。
+earl_grey,伯爵茶,茶香,格雷伯爵茶|earl grey,红茶的干叶香上叠加一层佛手柑果皮气息。
+osmanthus_tea,桂花茶,茶香,桂花窨茶|osmanthus tea,淡茶汤气息带杏样小花香，比单独桂花更轻。
+bamboo,竹叶,青绿,bamboo leaf|bamboo,用于表达细瘦的湿绿叶片与淡青茎的空间气味。
+violet_leaf,紫罗兰叶,青绿,violet leaf,有水分的青叶气息，兼有黄瓜皮和微泥土联想。
+blackcurrant_leaf,黑加仑叶,青绿,黑醋栗叶|cassis leaf|blackcurrant leaf,枝叶的清苦与隐约浆果香同时出现。
+cut_grass,新剪草,青绿,割草味|grass clippings|cut grass,鲜切草叶的汁水绿感，明亮而略带潮湿感。
+ivy,常春藤,青绿,ivy|ivy leaf,湿凉、低甜度的深绿叶片联想。
+green_pepper,青椒,青绿,青甜椒|green pepper|green bell pepper,鲜青椒皮的脆绿和轻微辛气，轮廓鲜明。
+cucumber,黄瓜皮,青绿,黄瓜|小黄瓜|cucumber peel|cucumber,带水分的清凉青皮气息，甜度很低。
+fig_sap,枝茎乳汁,青绿,青乳汁调|green sap|plant sap,折断茎梗时的清苦、湿润与乳绿联想。
+labdanum,劳丹脂,树脂,岩蔷薇脂|labdanum|cistus labdanum,暖甜香脂与较深的皮革感并存。
+elemi,榄香脂,树脂,榄香树脂|elemi,树脂底带青亮柑橘和轻胡椒感，比厚重香脂更清透。
+opoponax,甜没药,树脂,opoponax|sweet myrrh,温暖甜润而略带木质的香脂联想。
+storax,苏合香,树脂,苏合香脂|styrax|storax,带甜辛味的深色香脂，常联想到软皮革和烟气。
+tolu,吐鲁香脂,树脂,吐鲁巴萨姆|tolu balsam,柔和的树脂甜香带肉桂与香草样联想。
+pine_resin,松脂,树脂,松香|pine resin|rosin,清锐的针叶气息沉入温润树脂底。
+mastic,乳香黄连木脂,树脂,玛斯蒂克树脂|mastic,清亮偏绿的树脂，与干草和针叶联想相连。
+copal,柯巴树脂,树脂,柯巴脂|copal,较轻的干木树脂香，微苦、微甜相间。
+cocoa,可可,美食调,可可豆|可可粉|cacao|cocoa,干燥的烘豆香，带苦甜和浅坚果气息。
+coffee,咖啡豆,美食调,咖啡|烘焙咖啡|coffee,烘烤的苦香带焦糖、坚果与微烟感。
+caramel,焦糖,美食调,熬糖|caramel,糖受热后的暖甜气味，尾端略带烤焦感。
+almond,杏仁,美食调,almond,干坚果与少量甜点联想，可偏清苦或奶暖。
+toasted_rice,炒米,美食调,烘米|烤米|toasted rice,烤谷物香清晰，偏干，甜度比焦糖低。
+sesame,芝麻,美食调,黑芝麻|toasted sesame|sesame,温暖的熟籽和坚果气息，烘烤感比糖甜突出。
+honey,蜂蜜,美食调,蜜香|honey,稠密的蜜甜可能伴随花粉与轻微蜂蜡感。
+chestnut,烤板栗,美食调,栗子|烤栗子|chestnut,温和的栗果熟甜、干谷物和坚果香。
+black_pepper,黑胡椒,辛香,黑椒|black pepper,干燥锐利的辛香，夹着少量木质和柑橘皮感。
+pink_pepper,粉红胡椒,辛香,粉椒|pink pepper,比黑胡椒更明亮的辛香，带淡淡红果气息。
+ginger,生姜,辛香,姜|ginger,清锐的辛热有柑橘边缘，鲜姜比干姜更亮。
+nutmeg,肉豆蔻,辛香,肉果|nutmeg,干暖的木质辛香，甜感比肉桂更收敛。
+anise,八角茴香,辛香,八角|大茴香|star anise|anise,明亮甜辛的甘草样气息，结尾干燥。
+coriander,芫荽籽,辛香,香菜籽|coriander seed,淡辛的带木果壳香与柑橘外皮联想并存。
+saffron,藏红花,辛香,番红花|saffron,干燥暖辛，隐约带草梗、皮革和矿物质地。
+cumin,孜然,辛香,枯茗|cumin,干辣暖辛带一点浑厚土感，与清锐胡椒不同。
+ocean_breeze,海风气息,水生,海边风|海岸风|ocean breeze|marine accord,以流动水感、淡盐感和空气感构成的海岸联想。
+water_lily,睡莲,水生,水莲|water lily,湿花瓣和柔和浅叶感，比清锐海风调更圆润。
+lotus_water,荷叶水气,水生,荷叶水|lotus water|lotus leaf water,清凉叶片与淡水气联想，带薄薄绿意。
+river_stone,湿砾石,水生,湿石头|湿卵石|wet stones|river stone,雨打石块后的冷润矿物感，甜度很低。
+spring_water,山泉水感,水生,泉水调|spring water accord,淡矿物、透明水气和清凉空气构成的复合联想。
+seaweed,海藻,水生,海带香调|seaweed|algae,盐水感与潮湿绿叶并存，偶有海岸湿土的联想。
+cucumber_water,黄瓜水感,水生,黄瓜水调|cucumber water,更稀薄柔和的带水青香，重点在冷凉感而非果肉甜。
+mist,清晨雾气,水生,雾气感|morning mist|mist accord,轻薄水雾与湿空气的气味联想，常搭浅绿或淡木。
+tree_moss,树苔,苔藓,树干苔|tree moss,用于表达树皮上的潮湿绿苔，干木气息比纯湿土更明显。
+peat,泥炭地,苔藓,泥炭|peat|peat bog,偏深色的湿地、腐殖叶和淡烟联想。
+humus,腐殖土,苔藓,林地腐殖土|humus|forest floor,暗而湿润的落叶土气，甜气很轻。
+fern,蕨叶,苔藓,蕨类叶|fern|fern leaf,嫩绿蕨叶与潮湿林地的组合联想，偏清凉。
+fallen_leaves,湿落叶,苔藓,腐叶|damp leaves|leaf litter,被雨打湿的枯叶，有褐色木质和浅土香。
+mushroom,蘑菇菌土,苔藓,菌土|mushroom|fungal,清淡的菌类、湿土和阴凉林地联想。
+clay,湿黏土,苔藓,陶土|湿泥坯|wet clay,有水分的土矿物气息，通常比林地土更干净、少叶味。
+lichen,地衣,苔藓,石上地衣|lichen,石面上干湿交界的青灰气息联想，带淡木和矿物感。
+cedar_char,焦雪松,烟熏,焦雪松木|charred cedar,雪松的干木轮廓上叠加焦木边缘，甜感低。
+cade,杜松焦木,烟熏,刺柏焦油|cade|cade wood,干涩烟气明显，常带深木和轻皮革联想。
+charcoal,木炭,烟熏,炭火味|charcoal|charcoal accord,几乎无甜的干炭联想，边缘有灰烬和焦木感。
+bonfire,篝火余烟,烟熏,篝火味|bonfire|campfire,火堆熄后仍可闻到的焦木和残烟气息联想。
+smoked_wood,烟熏橡木,烟熏,烟熏木|smoked oak|smoked wood,暖木、干烟和烘烤边缘交叠。
+smoked_tea,炭焙烟茶,烟熏,烟茶调|smoky tea accord,干茶和木烟叠加，茶叶的甜意比篝火调突出。
+leather,皮革,烟熏,皮革气味|leather accord|leather,皮面、干木与烟熏的复合联想，部分风格偏树脂甜。
+tobacco,干烟叶,烟熏,烟叶|tobacco leaf|tobacco,重构干叶气味的香调，可能带干草、蜜甜和轻烟联想。
+apricot,杏,果香,杏果|apricot,杏肉的柔润酸甜，略带果皮粉感。
+apple,青苹果,果香,苹果|green apple|apple,清脆的水润果香，兼有绿皮涩感。
+plum,李子,果香,紫李|plum,略浓的熟果香与李皮的微酸并存。
+blackcurrant,黑加仑,果香,黑醋栗|cassis|blackcurrant,浓而多汁的深色果香，酸感和青梗感明显。
+blackberry,黑莓,果香,blackberry,深色浆果的温和甜酸，常联想到潮湿果皮。
+raspberry,覆盆子,果香,树莓|raspberry,较明亮的红色浆果酸甜，略有果籽的干感。
+mandarin_fruit,橘瓣,果香,橙肉调|mandarin pulp,重在橘肉的汁水与糖酸，比柑橘外皮更甜。
+quince,榅桲,果香,木梨|quince,苹果和梨之间的清酸果香，带淡花和硬果皮联想。
+cotton,轻棉,洁净,棉花调|clean cotton,干净布纤维与轻柔皂感联想，较棉麻少一点干涩。
+soap,温皂,洁净,香皂|肥皂味|soap accord|soap,清晰的皂感底色，常搭配少量淡花。
+sun_dried_linen,晒过的床单,洁净,晒被子|阳光床单|sun dried linen,干燥织物与温暖空气的联想，比湿润洗衣感更淡。
+powder,柔粉,洁净,粉感|粉质|soft powder|powdery,细颗粒质地的气味联想，常与花根、浅木或麝香相关。
+rice_powder,米粉气息,洁净,米粉调|rice powder accord,轻淡、干燥的米粉与软布联想，甜度较低。
+cotton_blossom,棉花花香,洁净,棉花花调|cotton blossom,轻花与新洗织物的复合香调，带浅粉和柔软质感。
+aldehydic_clean,清亮醛香,洁净,醛香|醛感|aldehydic clean|aldehydes,表达皂感和明亮扩散力的香调，具体分子气味差异较大。
+air_accord,通风空气感,洁净,净空气调|清洁空气调|air accord,用于表达干净、淡薄、像开窗后空气流动的复合气味。
