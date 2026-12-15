@@ -1,0 +1,1 @@
+{"name":"tokenlens","private":true,"type":"module","scripts":{"build":"tsc --noEmit && vite build","format":"prettier --write web index.html"},"dependencies":{"@types/react":"^19.3.4","@types/react-dom":"^19.3.0","echarts":"^6.1.0","lucide-react":"^1.91.0","prettier":"^3.10.3","react":"^19.3.1","react-dom":"^19.3.1","typescript":"^5.9.3","vite":"^7.3.8"}}

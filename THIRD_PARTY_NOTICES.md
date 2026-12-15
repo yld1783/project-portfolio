@@ -13,3 +13,7 @@
 
 - 随项目分发的 Three.js 0.180.0 使用 MIT 许可。[完整许可](eightbars-afternoon/vendor/LICENSE)
 - 角色造型参考原课设及[呆猫八条作者的公开形象](https://www.sina.cn/media/7950264034)。仓库中的模型、房间材质和动画由演示代码生成。
+
+## TokenLens
+
+[Microsoft Azure LLM Inference Trace 2023](https://github.com/Azure/AzurePublicDataset/blob/77ed9f007086c68a9780a2091a1259523fef508d/AzureLLMInferenceDataset2023.md)，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。Patel 等，Splitwise，ISCA 2024。按源文件分组汇总，加入模拟费率和费用估算。[完整引用、修改说明与文件链接](tokenlens/README.md#数据来源与署名)。图表使用 Apache ECharts，界面图标使用 Lucide。

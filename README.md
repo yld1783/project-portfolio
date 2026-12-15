@@ -1,12 +1,19 @@
 # 方骏宏｜项目作品集
 
-三个可以在本机运行的项目，围绕自然语言推荐、配送协作和 3D 交互。各项目目录包含源码、启动方式、演示截图和关键实现说明。
+四个可以在本机运行的项目，围绕大模型推理成本、自然语言推荐、配送协作和 3D 交互。各项目目录包含源码、启动方式、演示截图和关键实现说明。
 
 | 项目 | 实现内容 | 技术 |
 | --- | --- | --- |
+| [TokenLens](tokenlens/) | 回放公开推理请求，比较不同费率下的费用，检查用量突增和预算。 | MySQL、FastAPI、React、TypeScript、ECharts |
 | [气味索引](scent-index/) | 把自然语言转为选香条件，检索气味词库，并比较不同条件下的前三项推荐。 | Python、Chat Completions 兼容接口、JavaScript、Canvas |
 | [上海配送协同台](shanghai-dispatch/) | 商户、骑手和客户共享订单时间线。出餐推迟或发生异常时，更新 ETA 区间并保留最初承诺。 | Python、SQLite、JavaScript、OpenStreetMap、Dijkstra |
 | [八条的午后](eightbars-afternoon/) | 在可交互的 3D 房间里通过点击引导猫咪走路、跳跃、追球和换装。 | Three.js、WebGL、JavaScript、localStorage |
+
+## TokenLens
+
+[![TokenLens 推理用量总览](tokenlens/docs/1440.png)](tokenlens/)
+
+用 Microsoft Azure 公开的 28,185 条推理记录，比较代码补全和对话的输入输出结构。费用由示例价格推算。另用 10 万条模拟记录验证索引效果，五分钟窗口查询的本机中位耗时从 23.447 ms 降至 0.381 ms。[数据来源、运行方式和复现实验](tokenlens/README.md)
 
 ## 气味索引
 

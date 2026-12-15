@@ -1,0 +1,11 @@
+.cache/
+dist/
+.pytest_cache/
+.ruff_cache/
+*.csv
+*.log
+*.ini
+*.pem
+*.jsonl
+*.sql.gz
+.taste-skill/

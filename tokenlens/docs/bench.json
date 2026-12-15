@@ -1,0 +1,28 @@
+{
+  "scan": {
+    "median_ms": 23.447,
+    "rows": 100,
+    "checksum": [
+      259622,
+      33878
+    ],
+    "plan": "-> Aggregate: sum(`events`.tin), sum(`events`.tout), count(0)  (cost=14959 rows=1) (actual time=28.8..28.8 rows=1 loops=1)\n    -> Filter: ((`events`.project = 'Studio') and (`events`.`source` = 'sim') and (`events`.ts >= '2025-01-01 16:00') and (`events`.ts < '2025-01-01 16:05'))  (cost=14798 rows=1606) (actual time=17.3..28.7 rows=100 loops=1)\n        -> Table scan on events  (cost=14798 rows=144532) (actual time=0.0229..19.6 rows=128185 loops=1)\n"
+  },
+  "indexed": {
+    "median_ms": 0.381,
+    "rows": 100,
+    "checksum": [
+      259622,
+      33878
+    ],
+    "plan": "-> Aggregate: sum(`events`.tin), sum(`events`.tout), count(0)  (cost=55.3 rows=1) (actual time=0.603..0.603 rows=1 loops=1)\n    -> Index range scan on events using ix_scope_time over (source = 'sim' AND project = 'Studio' AND '2025-01-01 16:00' <= ts < '2025-01-01 16:05'), with index condition: ((`events`.project = 'Studio') and (`events`.`source` = 'sim') and (`events`.ts >= '2025-01-01 16:00') and (`events`.ts < '2025-01-01 16:05'))  (cost=45.3 rows=100) (actual time=0.0584..0.581 rows=100 loops=1)\n"
+  },
+  "synthetic_spikes": {
+    "injected": 48,
+    "tp": 41,
+    "fp": 0,
+    "fn": 7,
+    "precision": 1.0,
+    "recall": 0.8542
+  }
+}

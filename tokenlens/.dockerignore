@@ -1,0 +1,8 @@
+*
+!*.py
+!requirements.txt
+!package*.json
+!index.html
+!tsconfig.json
+!web/
+!web/**

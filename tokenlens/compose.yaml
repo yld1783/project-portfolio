@@ -1,0 +1,26 @@
+services:
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: tokenlens
+      MYSQL_USER: lens
+      MYSQL_PASSWORD: ${LENS_PASSWORD:?Set LENS_PASSWORD}
+      MYSQL_RANDOM_ROOT_PASSWORD: "yes"
+    volumes:
+      - ledger:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "MYSQL_PWD=$$MYSQL_PASSWORD mysql -h 127.0.0.1 -u lens -D tokenlens -e 'SELECT 1'"]
+      interval: 5s
+      timeout: 4s
+      retries: 30
+  app:
+    build: .
+    environment:
+      DATABASE_URL: mysql+pymysql://lens:${LENS_PASSWORD:?Set LENS_PASSWORD}@db/tokenlens?charset=utf8mb4
+    ports:
+      - "127.0.0.1:8731:8731"
+    depends_on:
+      db:
+        condition: service_healthy
+volumes:
+  ledger:
