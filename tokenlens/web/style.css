@@ -445,3 +445,60 @@ button:disabled {
   height: auto;
   min-height: 38px;
 }
+.import {
+  margin-bottom: 16px;
+  border-top: 3px solid var(--a);
+}
+.file {
+  position: relative;
+  cursor: pointer;
+  color: var(--a);
+  background: var(--tint);
+}
+.file input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.file:focus-within {
+  outline: 2px solid var(--a);
+}
+.spike {
+  justify-content: space-between;
+  width: 100%;
+  border-bottom: 1px solid var(--line);
+  padding: 12px 4px;
+  text-align: left;
+}
+.spike strong,
+.rank strong {
+  color: var(--a);
+}
+.compare {
+  grid-column: 1/-1;
+}
+.compare .row {
+  flex-wrap: wrap;
+}
+.compare input {
+  width: 85px;
+}
+.rank {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 85px 1fr 80px;
+  gap: 10px;
+  margin: 10px 0;
+}
+.rank strong {
+  text-align: right;
+}
+.compare button {
+  background: var(--tint);
+  color: var(--a);
+}
+[role="alert"] {
+  color: #cc6537;
+}

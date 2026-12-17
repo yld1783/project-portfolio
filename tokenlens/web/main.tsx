@@ -1,3 +1,4 @@
+import { Import } from "./Import";
 import React, { useState, useEffect, useRef } from "react";
 import { createRoot } from "react-dom/client";
 import {
@@ -233,7 +234,84 @@ function Tier({ d }: { d: Summary }) {
     </section>
   );
 }
+function Comparison({ groups }: { groups: Summary["groups"] }) {
+  const [price, set] = useState("12");
+  const entries = Object.entries(groups);
+  if (entries.length !== 2) return null;
+  const costs = entries
+    .map(([k, [tin, tout, , n]]) => ({
+      k,
+      n,
+      x: tin / n,
+      y: tout / n,
+      c: (tin * 3 + tout * Number(price)) / n / 1000,
+    }))
+    .sort((a, b) => b.c - a.c);
+  const [a, b] = costs;
+  const cross = (3 * (a.x - b.x)) / (b.y - a.y);
+  return (
+    <section className="compare">
+      <div className="row">
+        <h2>每千次请求，哪个项目更贵？</h2>
+        <label>
+          输出单价 USD
+          <input
+            aria-label="输出单价"
+            type="number"
+            min="0"
+            max="10000"
+            value={price}
+            onChange={(e) => set(e.target.value)}
+          />
+        </label>
+      </div>
+      <small>
+        固定输入单价为每百万 Token 3
+        美元。修改输出单价，观察当前样本的成本排名。
+      </small>
+      {price !== "" && +price >= 0 && +price <= 10000 ? (
+        <>
+          {costs.map((o) => (
+            <div key={o.k} className="rank">
+              <span>{name(o.k)}</span>
+              <progress max={a.c || 1} value={o.c} />
+              <strong>${o.c.toFixed(3)}</strong>
+            </div>
+          ))}
+          <div className="actions">
+            <span>
+              {cross > 0 && Number.isFinite(cross)
+                ? "两者每千次费用相等时，输出单价约为 $" +
+                  cross.toFixed(2) +
+                  " / 百万 Token。"
+                : "当前用量结构下没有正的交点。"}
+            </span>
+            {[12, 24].map((x) => (
+              <button key={x} onClick={() => set(String(x))}>
+                试算 ${x}
+              </button>
+            ))}
+          </div>
+        </>
+      ) : (
+        <p>单价应介于 0 和 10,000 之间。</p>
+      )}
+    </section>
+  );
+}
 function App() {
+  const [receipt, received] = useState(0);
+  const [previous, remember] = useState<typeof blank>();
+  function inspect(ts: string) {
+    const start = ts.replace(" ", "T");
+    const end = new Date(Date.parse(start + ":00Z") + 60000)
+      .toISOString()
+      .slice(0, 16);
+    remember(f);
+    update({ start, end });
+    go(1);
+  }
+
   const [source, sourceSet] = useState("azure"),
     [f, filter] = useState(blank),
     [tab, go] = useState(0),
@@ -304,7 +382,7 @@ function App() {
   }, [query, page, tab, tick]);
   const alerts = d
     ? Object.entries(d.alerts).flatMap(([k, v]) =>
-        v.map((i) => k + " · " + d.series[i][0]),
+        v.map((i) => ({ k, ts: d.series[i][0], point: d.series[i] })),
       )
     : [];
   const share = d && Number(limit) > 0 ? d.total / 1e4 / Number(limit) : 0;
@@ -353,6 +431,8 @@ function App() {
               aria-label="数据集"
               value={source}
               onChange={(e) => {
+                remember(undefined);
+                received(0);
                 sourceSet(e.target.value);
                 update(blank);
               }}
@@ -381,7 +461,7 @@ function App() {
                 </option>
                 {opts[k].map((s) => (
                   <option key={s} value={s}>
-                    {name(s)}
+                    {source === "azure" ? name(s) : s}
                   </option>
                 ))}
               </select>
@@ -407,6 +487,7 @@ function App() {
             <button
               title="重置筛选"
               onClick={() => {
+                remember(undefined);
                 update(blank);
                 refresh(tick + 1);
               }}
@@ -429,32 +510,61 @@ function App() {
             />
           </label>
         )}
+        {receipt > 0 && source === "local" && (
+          <button onClick={() => received(0)}>
+            已导入 {receipt} 条本机请求　×
+          </button>
+        )}
+        {previous && tab === 1 && (
+          <button
+            className="link"
+            onClick={() => {
+              update(previous);
+              remember(undefined);
+              go(2);
+            }}
+          >
+            ← 返回原筛选范围
+          </button>
+        )}
         {tab === 3 ? (
-          <section className="article">
-            <h2>Azure LLM Inference Trace 2023</h2>
-            <p>
-              代码补全 8,819 条，对话 19,366 条。原始文件只记录时间、输入与生成
-              Token
-              数。项目按文件名分组，模型、响应耗时、成功率和缓存命中未披露。金额按示例费率估算，未知缓存按零处理。
-            </p>
-            <p>
-              上游说明的采集日期为 11 月 11 日，文件时间戳为 2023 年 11 月 16 日
-              18:15 至 19:14。这里保留原时间，不推断时区。
-            </p>
-            <a href="https://github.com/Azure/AzurePublicDataset/blob/77ed9f007086c68a9780a2091a1259523fef508d/AzureLLMInferenceDataset2023.md">
-              Microsoft Azure · Splitwise, ISCA 2024 · CC BY 4.0{" "}
-              <ArrowUpRight size={16} />
-            </a>
-            <h2>其他数据集</h2>
-            <p>
-              模拟压测由固定随机种子生成，不能用来评价厂商。选择本机导入后可查看
-              SDK 或 CSV 写入的数据。只导入请求元数据，不上传消息正文。
-            </p>
-            <code>python sdk.py usage.csv</code>
-            <p>
-              时间范围含起点、不含终点。图表按有请求的分钟聚合，拖动下方滑块缩放。数据保存在本地，预算设置保存在当前浏览器中。
-            </p>
-          </section>
+          <>
+            <Import
+              done={(n) => {
+                received(n);
+                remember(undefined);
+                sourceSet("local");
+                update(blank);
+                refresh((t) => t + 1);
+                go(1);
+              }}
+            />
+            <section className="article">
+              <h2>Azure LLM Inference Trace 2023</h2>
+              <p>
+                代码补全 8,819 条，对话 19,366
+                条。原始文件只记录时间、输入与生成 Token
+                数。项目按文件名分组，模型、响应耗时、成功率和缓存命中未披露。金额按示例费率估算，未知缓存按零处理。
+              </p>
+              <p>
+                上游说明的采集日期为 11 月 11 日，文件时间戳为 2023 年 11 月 16
+                日 18:15 至 19:14。这里保留原时间，不推断时区。
+              </p>
+              <a href="https://github.com/Azure/AzurePublicDataset/blob/77ed9f007086c68a9780a2091a1259523fef508d/AzureLLMInferenceDataset2023.md">
+                Microsoft Azure · Splitwise, ISCA 2024 · CC BY 4.0{" "}
+                <ArrowUpRight size={16} />
+              </a>
+              <h2>其他数据集</h2>
+              <p>
+                模拟压测由固定随机种子生成，不能用来评价厂商。选择本机导入后可查看
+                SDK 或 CSV 写入的数据。只导入请求元数据，不上传消息正文。
+              </p>
+              <code>python sdk.py usage.csv</code>
+              <p>
+                时间范围含起点、不含终点。图表按有请求的分钟聚合，拖动下方滑块缩放。数据保存在本地，预算设置保存在当前浏览器中。
+              </p>
+            </section>
+          </>
         ) : err ? (
           <section>{err}</section>
         ) : !d ? (
@@ -511,7 +621,7 @@ function App() {
                           }}
                         >
                           <div className="row">
-                            <span>{name(k)} ↗</span>
+                            <span>{source === "azure" ? name(k) : k} ↗</span>
                             <strong>{usd(x[2])}</strong>
                           </div>
                           <progress max={d.total || 1} value={x[2]} />
@@ -605,8 +715,8 @@ function App() {
                           {[
                             r.uid,
                             r.ts.slice(0, 19),
-                            name(r.project),
-                            name(r.model),
+                            source === "azure" ? name(r.project) : r.project,
+                            source === "azure" ? name(r.model) : r.model,
                             r.tin,
                             r.tout,
                             r.latency ?? "—",
@@ -698,11 +808,31 @@ function App() {
                     与前 12 个活跃分钟的中位数比较，增幅超过 50%
                     且超过四倍稳健标准差。
                   </p>
-                  {alerts.map((s) => (
-                    <p key={s}>{s}</p>
+                  {!alerts.length && <p>当前筛选范围内未发现突增。</p>}
+                  {alerts.map(({ k, ts, point }) => (
+                    <button
+                      className="spike"
+                      key={k + ts}
+                      onClick={() => inspect(ts)}
+                    >
+                      <span>
+                        {ts}　{k}
+                      </span>
+                      <strong>
+                        {k === "费用"
+                          ? usd(point[3])
+                          : num(
+                              point[
+                                k === "输入量" ? 1 : k === "请求量" ? 4 : 5
+                              ],
+                            )}{" "}
+                        ↗
+                      </strong>
+                    </button>
                   ))}
                 </section>
                 <Tier d={d} />
+                {source === "azure" && <Comparison groups={d.groups} />}
               </div>
             )}
           </>

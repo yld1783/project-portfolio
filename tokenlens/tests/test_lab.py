@@ -83,7 +83,8 @@ def test_export():
 
 
 def test_public():
-    write(azure())
+    if not summary("")["n"]:
+        write(azure())
     s = summary("")
     assert (s["n"], s["tin"], s["tout"], s["total"]) == (
         28185,

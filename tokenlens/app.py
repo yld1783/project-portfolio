@@ -7,6 +7,8 @@ from fastapi import Depends, FastAPI, HTTPException, Query, Request, Response
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
+from sqlalchemy import func, literal
+from pydantic import BaseModel, ValidationError
 from sqlalchemy.exc import IntegrityError
 
 from analytics import quote, summarize
@@ -43,6 +45,60 @@ def ingest(batch: list[Event]):
     except IntegrityError:
         raise HTTPException(409, "请求编号重复，整批已回滚")
     return {"inserted": len(batch)}
+
+
+class Upload(BaseModel):
+    content: str
+    confirm: bool = False
+
+
+@app.post("/api/csv")
+def import_csv(payload: Upload):
+    if len(payload.content.encode()) > 2_000_000:
+        raise HTTPException(413, "文件超过 2 MB")
+    reader = csv.DictReader(io.StringIO(payload.content.lstrip("\ufeff")), strict=True)
+    batch = []
+    seen = set()
+    try:
+        fields = reader.fieldnames or []
+        if (
+            len(set(fields)) != len(fields)
+            or set(fields) - Event.model_fields.keys()
+            or not {"uid", "ts", "project", "model", "tin", "tout"}.issubset(fields)
+        ):
+            raise HTTPException(422, "表头不匹配，请使用模板，勿包含正文或密钥")
+        for row in reader:
+            if len(batch) >= 5000:
+                raise HTTPException(422, "单次最多 5000 条")
+            if None in row or None in row.values():
+                raise HTTPException(422, f"第 {reader.line_num} 行列数不匹配")
+            event = Event.model_validate({k: v for k, v in row.items() if v})
+            if event.uid in seen:
+                raise HTTPException(409, f"第 {reader.line_num} 行编号重复")
+            seen.add(event.uid)
+            batch.append(event)
+    except ValidationError as e:
+        field = next(iter(e.errors()[0]["loc"]), "缓存数量或时区")
+        raise HTTPException(422, f"第 {reader.line_num} 行请检查 {field}")
+    except csv.Error:
+        raise HTTPException(422, f"第 {reader.line_num} 行 CSV 格式错误")
+    if not batch:
+        raise HTTPException(422, "没有可导入的记录")
+    if payload.confirm:
+        return ingest(batch)
+    ids = ["local:" + uid for uid in seen]
+    with engine.connect() as c:
+        for i in range(0, len(ids), 500):
+            if c.scalar(
+                select(events.c.uid).where(events.c.uid.in_(ids[i : i + 500])).limit(1)
+            ):
+                raise HTTPException(409, "编号已存在，请先核对已导入的记录")
+    return dict(
+        n=len(batch),
+        tin=sum(x.tin for x in batch),
+        tout=sum(x.tout for x in batch),
+        projects=len({x.project for x in batch}),
+    )
 
 
 @app.get("/api/options")
@@ -85,9 +141,21 @@ def plans(c):
 
 
 @app.get("/api/summary")
-def summary(stmt=Depends(scope)):
+def summary(stmt=Depends(scope), source: Literal["azure", "sim", "local"] = "azure"):
     with engine.connect() as c:
         ps = plans(c)
+        if source == "azure":
+            # The public files contain no latency, status or cache metrics.
+            e = events.c
+            minute = func.substr(e.ts, 1, 16)
+            stmt = stmt.with_only_columns(
+                e.project,
+                minute.label("ts"),
+                func.sum(e.tin).label("tin"),
+                func.sum(e.tout).label("tout"),
+                func.count().label("requests"),
+                *[literal(None).label(k) for k in ("latency", "cached", "ok")],
+            ).group_by(e.project, minute)
         return summarize(c.execute(stmt), ps)
 
 
